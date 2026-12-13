@@ -1,0 +1,15 @@
+{
+  "item.real_life.waterskin": "Waterskin",
+  "item.real_life.wet_towel": "Wet Towel",
+  "block.real_life.chamber_pot": "Chamber Pot",
+  "real_life.hud": "%1$s °C  |  Water %2$s L  |  Energy %3$s kcal  |  Fatigue %4$s  |  Bladder %5$s  |  Bowel %6$s",
+  "real_life.hud_short": "%1$s °C  |  Water %2$s L",
+  "real_life.vomit": "You threw up.",
+  "real_life.accident": "You couldn't hold it any longer.",
+  "real_life.relieved": "You relieved yourself.",
+  "real_life.no_need": "You don't need to use the chamber pot yet.",
+  "real_life.filled": "You filled the waterskin.",
+  "real_life.empty": "The waterskin is empty.",
+  "real_life.cooling": "The wet towel cools you down.",
+  "real_life.waterskin_tooltip": "Drinks remaining: %1$s"
+}

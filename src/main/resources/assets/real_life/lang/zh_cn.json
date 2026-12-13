@@ -1,0 +1,15 @@
+{
+  "item.real_life.waterskin": "水袋",
+  "item.real_life.wet_towel": "湿毛巾",
+  "block.real_life.chamber_pot": "便桶",
+  "real_life.hud": "%1$s °C  |  水分 %2$s L  |  能量 %3$s kcal  |  疲劳 %4$s  |  膀胱 %5$s  |  肠道 %6$s",
+  "real_life.hud_short": "%1$s °C  |  水分 %2$s L",
+  "real_life.vomit": "你吐了。",
+  "real_life.accident": "你没能忍住，失禁了。",
+  "real_life.relieved": "你用完了便桶。",
+  "real_life.no_need": "你暂时不需要用便桶。",
+  "real_life.filled": "你灌满了水袋。",
+  "real_life.empty": "水袋空了。",
+  "real_life.cooling": "湿毛巾让你凉快了一些。",
+  "real_life.waterskin_tooltip": "可饮用次数：%1$s"
+}
