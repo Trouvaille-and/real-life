@@ -39,6 +39,17 @@ public final class LifeService {
     private static volatile List<Climate> climates = List.of();
     public static volatile LifeApi.ClothingProvider clothing;
     public static volatile Predicate<ItemStack> foodRisk;
+    public static volatile java.util.function.ToDoubleFunction<ServerPlayer> fever;
+
+    public static void addBodyHeatK(ServerPlayer player,double deltaK) {
+        if (!Double.isFinite(deltaK)) return;
+        update(player,withCoreHeat(state(player),deltaK));
+    }
+
+    private static PlayerState withCoreHeat(PlayerState state,double deltaK) {
+        return new PlayerState(state.bodyWaterL(),state.energyKcal(),state.coreTemperatureK()+deltaK,state.fatigue(),
+                state.bladder(),state.bowel(),state.wetness(),state.nauseaSeconds(),state.awakeSeconds());
+    }
 
     private LifeService() {}
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(RealLife.ID,path); }
@@ -146,6 +157,12 @@ public final class LifeService {
         var step = LifeModel.step(before,new LifeModel.Environment(ambient(player),set.insulation()/10,set.wetness(),activity,player.isSleeping(),soaked));
         boolean lenient = RealLife.lenient();
         PlayerState next = step.state();
+        var currentFever = fever;
+        if (currentFever != null) {
+            double offset = currentFever.applyAsDouble(player);
+            if (Double.isFinite(offset) && offset > 0)
+                next = withCoreHeat(next,Math.min(2,offset)*-Math.expm1(-1.0/36));
+        }
         if (lenient) next = new PlayerState(next.bodyWaterL(),before.energyKcal(),next.coreTemperatureK(),0,0,0,
                 next.wetness(),0,0);
         update(player,next);

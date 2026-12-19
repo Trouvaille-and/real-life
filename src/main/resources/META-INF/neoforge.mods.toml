@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="real_life"
 version="0.1.0"
 displayName="REAL · 生理与生活"
+logoFile="real-icon.png"
 description="体温、饮水、营养、疲劳与排泄"
 [[dependencies.real_life]]
 modId="neoforge"

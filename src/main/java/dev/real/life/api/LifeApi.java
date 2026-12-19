@@ -32,6 +32,9 @@ public final class LifeApi {
         LifeService.registerClimate(id,priority,provider);
     }
 
+    public static void addBodyHeatK(ServerPlayer player,double deltaK) { LifeService.addBodyHeatK(player,deltaK); }
+    public static void setFeverProvider(java.util.function.ToDoubleFunction<ServerPlayer> provider) { LifeService.fever = provider; }
+
     public static void setClothingProvider(ClothingProvider provider) { LifeService.clothing = provider; }
     public static void setRawFoodRisk(Predicate<net.minecraft.world.item.ItemStack> predicate) { LifeService.foodRisk = predicate; }
 }
